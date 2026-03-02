@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RapidAid - Instant first aid guidance when every second counts. Get step-by-step emergency instructions.">
+  <meta name="theme-color" content="#dc2626">
+  <title>RapidAid - Instant First Aid Guidance</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="header">
+    <div class="header-content">
+      <div class="logo-section">
+        <span class="logo-icon">🏥</span>
+        <h1 class="logo-text">Rapid<span class="logo-highlight">Aid</span></h1>
+      </div>
+      <div class="header-actions">
+        <div class="online-status" id="onlineStatus">
+          <span class="status-dot online"></span>
+          <span class="status-text" data-translate="onlineStatus">Online</span>
+        </div>
+        <div class="language-selector">
+          <label for="languageSelect" class="sr-only">Language</label>
+          <select id="languageSelect" class="lang-dropdown" aria-label="Select language">
+            <option value="en">🇬🇧 English</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="hi">🇮🇳 हिंदी</option>
+            <option value="ta">🇮🇳 தமிழ்</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main-content">
+
+    <!-- ===== HOME PAGE ===== -->
+    <section id="homePage" class="page active">
+      <!-- Hero Section -->
+      <div class="hero">
+        <h2 class="hero-title" data-translate="tagline">Instant First Aid Guidance When Every Second Counts</h2>
+        <p class="hero-subtitle" data-translate="emergencyDisclaimer">
+          This app provides general first aid guidance only. Always call emergency services for serious injuries.
+          This is NOT a substitute for professional medical care.
+        </p>
+      </div>
+
+      <!-- Search Section -->
+      <div class="search-section">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input 
+            type="text" 
+            id="searchInput" 
+            class="search-input" 
+            data-translate-placeholder="searchPlaceholder"
+            placeholder="Describe symptoms or type of injury..." 
+            autocomplete="off"
+          >
+          <button class="voice-btn" id="voiceBtn" title="Voice Input" aria-label="Voice to text input">
+            🎤
+          </button>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+      </div>
+
+      <!-- Emergency Actions -->
+      <div class="emergency-actions">
+        <button class="action-btn ambulance-btn" id="callAmbulanceBtn">
+          <span class="action-icon">🚑</span>
+          <span class="action-text" data-translate="callAmbulance">Call Ambulance</span>
+        </button>
+        <button class="action-btn location-btn" id="shareLocationBtn">
+          <span class="action-icon">📍</span>
+          <span class="action-text" data-translate="shareLocation">Share My Location</span>
+        </button>
+      </div>
+
+      <!-- Common Emergencies Grid -->
+      <div class="section-header">
+        <h3 data-translate="commonEmergencies">Common Emergencies</h3>
+      </div>
+      <div class="emergency-grid" id="emergencyGrid">
+        <!-- Populated by JavaScript -->
+      </div>
+    </section>
+
+    <!-- ===== FOLLOW-UP QUESTIONS PAGE ===== -->
+    <section id="questionsPage" class="page">
+      <button class="back-btn" id="backToHome">
+        <span>←</span>
+        <span data-translate="backToHome">Back to Home</span>
+      </button>
+      <div class="emergency-detail-header" id="emergencyHeader">
+        <!-- Populated by JavaScript -->
+      </div>
+      <div class="questions-container" id="questionsContainer">
+        <h3 data-translate="followUpTitle">Help us understand better</h3>
+        <div id="questionsList"></div>
+        <button class="primary-btn" id="getInstructionsBtn" data-translate="getInstructions">
+          Get First Aid Instructions
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== TREATMENT PAGE ===== -->
+    <section id="treatmentPage" class="page">
+      <button class="back-btn" id="backToQuestions">
+        <span>←</span>
+        <span data-translate="backToHome">Back to Home</span>
+      </button>
+      <div class="treatment-container" id="treatmentContainer">
+        <!-- Populated by JavaScript -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== LOCATION MODAL ========== -->
+  <div class="modal-overlay" id="locationModal">
+    <div class="modal-content">
+      <h3>📍 Your Location</h3>
+      <div id="locationInfo">
+        <p>Getting your location...</p>
+      </div>
+      <div class="modal-actions">
+        <button class="secondary-btn" id="copyLocationBtn">📋 Copy Coordinates</button>
+        <button class="secondary-btn" id="openMapsBtn">🗺️ Open in Maps</button>
+        <button class="close-btn" id="closeLocationModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== AMBULANCE MODAL ========== -->
+  <div class="modal-overlay" id="ambulanceModal">
+    <div class="modal-content ambulance-modal">
+      <h3>🚑 Emergency Numbers</h3>
+      <div class="emergency-numbers">
+        <a href="tel:112" class="emergency-number-btn">
+          <span class="number">112</span>
+          <span class="label">International Emergency</span>
+        </a>
+        <a href="tel:911" class="emergency-number-btn">
+          <span class="number">911</span>
+          <span class="label">USA / Canada</span>
+        </a>
+        <a href="tel:999" class="emergency-number-btn">
+          <span class="number">999</span>
+          <span class="label">UK</span>
+        </a>
+        <a href="tel:108" class="emergency-number-btn">
+          <span class="number">108</span>
+          <span class="label">India (Ambulance)</span>
+        </a>
+        <a href="tel:102" class="emergency-number-btn">
+          <span class="number">102</span>
+          <span class="label">India (Emergency)</span>
+        </a>
+        <a href="tel:000" class="emergency-number-btn">
+          <span class="number">000</span>
+          <span class="label">Australia</span>
+        </a>
+      </div>
+      <button class="close-btn" id="closeAmbulanceModal">Close</button>
+    </div>
+  </div>
+
+  <!-- ========== VOICE LISTENING INDICATOR ========== -->
+  <div class="voice-indicator" id="voiceIndicator">
+    <div class="voice-pulse"></div>
+    <p>🎤 Listening... Speak now</p>
+    <button class="secondary-btn" id="stopVoiceBtn">Stop</button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="database.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
